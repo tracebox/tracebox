@@ -42,8 +42,10 @@ using namespace std;
 int l_ip_ref::l_IP(lua_State *l)
 {
 	IP *ip;
+	const char *src;
 	const char *dst;
 	int id, flags, ttl, dscp, fragoffset, ecn, proto;
+	bool src_set = v_arg_string_opt(l, 1, "src", &src);
 	bool dst_set = v_arg_string_opt(l, 1, "dst", &dst);
 	bool id_set = v_arg_integer_opt(l, 1, "id", &id);
 	bool flags_set = v_arg_integer_opt(l, 1, "flags", &flags);
@@ -56,6 +58,8 @@ int l_ip_ref::l_IP(lua_State *l)
 	ip = l_ip_ref::new_ref(l);
 	if (!ip)
 		return 0;
+	if (src_set)
+		ip->SetSourceIP(src);
 	if (dst_set)
 		ip->SetDestinationIP(dst);
 	/*
